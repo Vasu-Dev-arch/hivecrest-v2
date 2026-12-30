@@ -52,9 +52,18 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-[68px] border-t border-[#171411]/10 bg-[#FAF9F6] py-24 text-[#171411] sm:py-28 lg:py-32"
+      className="relative scroll-mt-[68px] overflow-hidden bg-[#FAF9F6] py-24 text-[#171411] sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+      {/* Subtle drifting sunlit ambient halo */}
+      <div
+        aria-hidden="true"
+        className="contact-sun-glow pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(233,177,42,0.14) 0%, rgba(200,136,22,0.04) 52%, rgba(250,249,246,0) 76%)',
+        }}
+      />
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left column: Contact information */}
           <ChoreographedBlock variant="slide-left" className="lg:col-span-5">

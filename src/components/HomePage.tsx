@@ -73,14 +73,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* Asymmetric sweeping arc transition from Hero into About Us */}
+      <div className="relative -mb-px bg-[#FAF9F6]" aria-hidden="true">
+        <svg viewBox="0 0 1440 52" fill="none" className="block h-[28px] w-full sm:h-[40px] lg:h-[52px]" preserveAspectRatio="none">
+          <path d="M0 44C420 6 920 48 1440 10V52H0V44Z" fill="#F2F1EE" />
+          <path
+            d="M0 44C420 6 920 48 1440 10"
+            stroke="#C88816"
+            strokeOpacity="0.34"
+            strokeWidth="1.2"
+          />
+        </svg>
+      </div>
+
       {/* 2. ABOUT US — Second Section: Company Story + Sculpted Brand Emblem */}
       <section
         id="about"
-        className="relative scroll-mt-[68px] border-t border-[#171411]/10 bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32"
+        className="relative scroll-mt-[68px] overflow-hidden bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32"
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left: Sculpted metallic wave sphere emblem (company logo) */}
+            {/* Left: Sculpted metallic wave sphere emblem (company logo) with living counter-rotating orbits */}
             <ChoreographedBlock
               variant="slide-left"
               className="flex items-center justify-center lg:col-span-5"
@@ -91,20 +104,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full"
                 >
-                  <circle cx="200" cy="200" r="190" fill="none" stroke="#171411" strokeOpacity="0.09" strokeWidth="1" />
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r="172"
-                    fill="none"
-                    stroke="#C88816"
-                    strokeOpacity="0.28"
-                    strokeWidth="1"
-                    strokeDasharray="4 7"
-                  />
+                  <g className="about-orbit-cw">
+                    <circle cx="200" cy="200" r="190" fill="none" stroke="#171411" strokeOpacity="0.11" strokeWidth="1" />
+                    <circle cx="200" cy="10" r="3.5" fill="#C88816" fillOpacity="0.85" />
+                    <circle cx="200" cy="390" r="2.2" fill="#171411" fillOpacity="0.4" />
+                  </g>
+                  <g className="about-orbit-ccw">
+                    <circle
+                      cx="200"
+                      cy="200"
+                      r="172"
+                      fill="none"
+                      stroke="#C88816"
+                      strokeOpacity="0.34"
+                      strokeWidth="1.1"
+                      strokeDasharray="6 8"
+                    />
+                    <circle cx="372" cy="200" r="3" fill="#E9B12A" />
+                  </g>
                 </svg>
                 <div
-                  className="mix-blend-multiply relative flex aspect-square w-[90%] items-center justify-center p-3"
+                  className="about-crest-float mix-blend-multiply relative flex aspect-square w-[90%] items-center justify-center p-3"
                   style={{
                     WebkitMaskImage: 'radial-gradient(circle at 50% 50%, #000 42%, transparent 66%)',
                     maskImage: 'radial-gradient(circle at 50% 50%, #000 42%, transparent 66%)',
@@ -177,9 +197,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 3. VISION & MISSION — Third Section, Distinct Headings, Shutter + Staggered Strata */}
       <section
         id="vision-mission"
-        className="relative scroll-mt-[68px] bg-[#14110E] py-24 text-[#F5F2EC] sm:py-28 lg:py-32"
+        className="relative scroll-mt-[68px] overflow-hidden bg-[#14110E] py-24 text-[#F5F2EC] sm:py-28 lg:py-32"
       >
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        {/* Subtle living warm obsidian-gold atmospheric drift */}
+        <div
+          aria-hidden="true"
+          className="vision-aurora pointer-events-none absolute -right-24 top-10 h-[440px] w-[520px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(233,177,42,0.16) 0%, rgba(200,136,22,0.05) 48%, rgba(20,17,14,0) 74%)',
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           {/* Distinct heading: Our Vision */}
           <div className="grid grid-cols-1 gap-8 pb-20 lg:grid-cols-12 lg:gap-12 lg:pb-24">
             <ChoreographedBlock variant="slide-left" className="lg:col-span-4">
@@ -234,8 +263,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* Geometric stepped architectural ridge divider from Obsidian Vision into Alabaster Our Works */}
+      <div className="relative -mb-px bg-[#14110E]" aria-hidden="true">
+        <svg viewBox="0 0 1440 58" fill="none" className="block h-[30px] w-full sm:h-[44px] lg:h-[58px]" preserveAspectRatio="none">
+          <path d="M0 12L420 42L720 18L1060 46L1440 8V58H0V12Z" fill="#F2F1EE" />
+          <path
+            d="M0 12L420 42L720 18L1060 46L1440 8"
+            stroke="#E9B12A"
+            strokeOpacity="0.48"
+            strokeWidth="1.25"
+          />
+        </svg>
+      </div>
+
       {/* 3. OUR WORKS — Minimal Homepage Showcase (deep modules live on dedicated subpages) */}
-      <section id="works" className="relative scroll-mt-[68px] bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32">
+      <section id="works" className="relative scroll-mt-[68px] overflow-hidden bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <ChoreographedBlock
             variant="strata-up"
@@ -251,7 +293,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </ChoreographedBlock>
 
-          <div className="divide-y divide-[#171411]/12 border-y border-[#171411]/12">
+          <div className="hairline-sheen h-px w-full bg-[#171411]/12" aria-hidden="true" />
+          <div className="divide-y divide-[#171411]/12 border-b border-[#171411]/12">
             {IN_HOUSE_PLATFORMS.map((platform, idx) => (
               <ChoreographedBlock key={platform.id} variant="aperture" delayMs={idx * 90}>
                 <a
@@ -337,29 +380,31 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   }}
                 />
 
-                {/* Offset architectural brass arc */}
+                {/* Offset architectural brass arc (slow continuous orbital drift after landing) */}
                 <svg
                   viewBox="0 0 420 420"
                   aria-hidden="true"
                   className="founder-arc-reveal pointer-events-none absolute -inset-6 h-[calc(100%+48px)] w-[calc(100%+48px)]"
                 >
-                  <circle
-                    cx="210"
-                    cy="210"
-                    r="202"
-                    fill="none"
-                    stroke="#E9B12A"
-                    strokeOpacity="0.32"
-                    strokeWidth="1"
-                    strokeDasharray="195 115 85 115"
-                  />
-                  <circle
-                    cx="210"
-                    cy="8"
-                    r="3.2"
-                    fill="#E9B12A"
-                    fillOpacity="0.88"
-                  />
+                  <g className="founder-orbit-live">
+                    <circle
+                      cx="210"
+                      cy="210"
+                      r="202"
+                      fill="none"
+                      stroke="#E9B12A"
+                      strokeOpacity="0.32"
+                      strokeWidth="1"
+                      strokeDasharray="195 115 85 115"
+                    />
+                    <circle
+                      cx="210"
+                      cy="8"
+                      r="3.2"
+                      fill="#E9B12A"
+                      fillOpacity="0.88"
+                    />
+                  </g>
                 </svg>
 
                 {/* Feature photograph */}
@@ -444,9 +489,35 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* Counter-curve horizon wave transition from Founder into Warm Sand Collaborations */}
+      <div className="relative -mb-px bg-[#1B1713]" aria-hidden="true">
+        <svg viewBox="0 0 1440 62" fill="none" className="block h-[32px] w-full sm:h-[46px] lg:h-[62px]" preserveAspectRatio="none">
+          <path d="M0 44C360 4 820 56 1440 16V62H0V44Z" fill="#E8E4DC" />
+          <path
+            d="M0 44C360 4 820 56 1440 16"
+            stroke="#E9B12A"
+            strokeOpacity="0.42"
+            strokeWidth="1.2"
+          />
+        </svg>
+      </div>
+
       {/* 5. COLLABORATIONS — Titled strictly "Collaborations", Parallax Ribbon & Teaser to /collaborations */}
       <section ref={collabRef} className="relative overflow-hidden bg-[#E8E4DC] py-24 text-[#171411] sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        {/* Subtle living geometric gold dot lattice drifting behind header */}
+        <svg
+          aria-hidden="true"
+          className="collab-drift-dots pointer-events-none absolute right-0 top-0 h-[340px] w-[420px] opacity-35"
+        >
+          <defs>
+            <pattern id="collab-dot-lattice" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.4" fill="#A56A10" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#collab-dot-lattice)" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
             <ChoreographedBlock variant="slide-left" className="lg:col-span-7">
               <h2 className="font-display text-[clamp(2.1rem,4vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.028em] text-[#171411]">
@@ -477,7 +548,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
 
         {/* Continuous horizontal drifting domain ribbon + scroll-linked parallax track */}
-        <div className="mt-16 overflow-hidden border-y border-[#171411]/12 bg-[#F2F1EE]/65 py-6">
+        <div className="relative z-10 mt-16 overflow-hidden border-y border-[#171411]/12 bg-[#F2F1EE]/65 py-6">
           <div
             style={{ transform: `translate3d(${(0.5 - collabProgress) * 48}px, 0, 0)` }}
             className="will-change-transform"
@@ -498,10 +569,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* Architectural plinth hairline sheen transition into Recognition */}
+      <div className="hairline-sheen h-px w-full bg-[#171411]/12" aria-hidden="true" />
+
       {/* 6. RECOGNITION — SINGLE DEDICATED SPOT (DPIIT & iTNT Hub never repeated elsewhere) */}
       <section
         aria-label="Recognition"
-        className="relative border-t border-[#171411]/10 bg-[#FFFFFF] py-16 text-[#171411] sm:py-20"
+        className="relative bg-[#FFFFFF] py-16 text-[#171411] sm:py-20"
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <ChoreographedBlock
@@ -522,6 +596,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </ChoreographedBlock>
         </div>
       </section>
+
+      {/* Center-dip architectural V-notch divider into Contact */}
+      <div className="relative -mb-px bg-[#FFFFFF]" aria-hidden="true">
+        <svg viewBox="0 0 1440 44" fill="none" className="block h-[24px] w-full sm:h-[34px] lg:h-[44px]" preserveAspectRatio="none">
+          <path d="M0 10H640L720 38L800 10H1440V44H0V10Z" fill="#FAF9F6" />
+          <path
+            d="M0 10H640L720 38L800 10H1440"
+            stroke="#C88816"
+            strokeOpacity="0.34"
+            strokeWidth="1.1"
+          />
+        </svg>
+      </div>
 
       {/* 7. GET IN TOUCH — Visually distinct light band above the dark Obsidian Footer */}
       <ContactSection />

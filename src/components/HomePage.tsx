@@ -288,14 +288,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <ChoreographedBlock variant="slide-right" delayMs={200} className="flex flex-col justify-end lg:col-span-4">
               <div className="border-t border-[#E9B12A]/45 pt-6">
-                <div className="font-display text-xl font-semibold tracking-[-0.015em] text-[#FAF9F6]">
-                  {COMPANY.founder.name}
-                </div>
-                <div className="mt-1 text-[14px] text-[#E9B12A]">
-                  {COMPANY.founder.role}
-                </div>
-                <div className="mt-1 text-[14px] text-[#B6ACA0]">
-                  {COMPANY.founder.org}
+                <div className="flex items-center gap-4">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full bg-[#1B1713] p-1 ring-1 ring-[#E9B12A]/45 sm:h-28 sm:w-28">
+                    <img
+                      src={COMPANY.founder.portraitSrc}
+                      alt={`${COMPANY.founder.name}, ${COMPANY.founder.role}`}
+                      className="h-full w-full rounded-full object-cover object-center"
+                    />
+                  </div>
+                  <div>
+                    <div className="font-display text-xl font-semibold tracking-[-0.015em] text-[#FAF9F6]">
+                      {COMPANY.founder.name}
+                    </div>
+                    <div className="mt-1 text-[14px] text-[#E9B12A]">
+                      {COMPANY.founder.role}
+                    </div>
+                    <div className="mt-1 text-[14px] text-[#B6ACA0]">
+                      {COMPANY.founder.org}
+                    </div>
+                  </div>
                 </div>
               </div>
             </ChoreographedBlock>

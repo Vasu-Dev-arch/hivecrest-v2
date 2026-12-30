@@ -25,9 +25,18 @@ export function Footer({ onNavigate }: FooterProps) {
             <a
               href="/"
               onClick={(e) => handleClick(e, '/')}
-              className="inline-block font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F2EC] transition-colors hover:text-[#E9B12A]"
+              className="inline-flex items-center gap-3 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F2EC] transition-colors hover:text-[#E9B12A]"
             >
-              {COMPANY.legalName}
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F2EC] p-0.5">
+                <img
+                  src={COMPANY.markSrc}
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="h-full w-full object-contain object-center"
+                />
+              </span>
+              <span>{COMPANY.legalName}</span>
             </a>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#B6ACA0]">
               {COMPANY.tagline}

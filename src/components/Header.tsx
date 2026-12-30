@@ -59,12 +59,13 @@ export function Header({ route, onNavigate }: HeaderProps) {
           className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:rounded"
           aria-label="Hivecrest Technologies home"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center mix-blend-multiply">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center">
             <img
-              src={COMPANY.logoSrc}
+              src={COMPANY.markSrc}
               alt=""
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover object-center"
+              width={32}
+              height={32}
+              className="h-full w-full object-contain object-center"
             />
           </span>
           <span className="font-display text-[17px] font-semibold tracking-[-0.015em] text-[#171411] whitespace-nowrap shrink-0">

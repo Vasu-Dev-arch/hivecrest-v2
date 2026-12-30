@@ -22,6 +22,7 @@ export interface CollaborationProduct {
   subtitle: string;
   description: string;
   domain: string;
+  imageSrc?: string;
 }
 
 export interface CollaborationDomain {
@@ -38,7 +39,8 @@ export const COMPANY = {
     'Hivecrest Technologies Private Limited is a technology-driven startup specialising in intelligent software, automation systems, and enterprise platforms. We bring together engineering expertise and business understanding under our guiding principle, “Turning your problems into remarkable solutions.”',
   address: '176/2A, Kumarapalayam, Namakkal-638007',
   email: 'hivecrest.technologies@gmail.com',
-  logoSrc: '/assets/aistudio/hivecrest_ce9d3216.webp',
+  logoSrc: '/assets/hivecrest.webp',
+  markSrc: '/assets/Hivecrest_Logo.png',
   vision:
     'To become a globally recognised technology company that shapes the future of businesses through innovation, intelligence, and digital excellence.',
   mission: [
@@ -70,6 +72,7 @@ export const COMPANY = {
     name: 'Pooveandhan Elangovan',
     role: 'Founder & Chief Executive Officer',
     org: 'Hivecrest Technologies Private Limited',
+    portraitSrc: '/assets/founder-portrait.webp',
   },
 } as const;
 
@@ -416,9 +419,10 @@ export const COLLABORATIONS = {
       name: 'Education Management',
       products: [
         {
-          name: 'GJ Edu',
+          name: 'GJ',
           subtitle: 'Education Management System',
           domain: 'Education Management',
+          imageSrc: '/assets/portfolio/gj_edu.webp',
           description:
             'A digital platform designed to support educational institution administration, including admissions, student records, attendance and academic management.',
         },
@@ -439,6 +443,7 @@ export const COLLABORATIONS = {
           name: 'Attendix',
           subtitle: 'Smart Attendance Management',
           domain: 'HR & Workforce Management',
+          imageSrc: '/assets/portfolio/attendix.webp',
           description:
             'A workforce attendance management solution designed to support employee attendance tracking and organizational workforce monitoring.',
         },
@@ -472,6 +477,7 @@ export const COLLABORATIONS = {
           name: 'AssetPro',
           subtitle: 'Asset Management System',
           domain: 'Asset & Facility Management',
+          imageSrc: '/assets/portfolio/assetpro.webp',
           description:
             'A centralized solution designed to support asset tracking, asset records and maintenance-related management.',
         },
@@ -499,6 +505,7 @@ export const COLLABORATIONS = {
           name: 'AutoCare 360',
           subtitle: 'Garage Management System',
           domain: 'Automotive',
+          imageSrc: '/assets/portfolio/autocare_360.webp',
           description:
             'A digital platform designed for automotive garages and service centres to manage service bookings, job cards, inventory, billing and customer service operations.',
         },
@@ -512,6 +519,7 @@ export const COLLABORATIONS = {
           name: 'ParkEZY',
           subtitle: 'Smart Parking Management System',
           domain: 'Smart Parking',
+          imageSrc: '/assets/portfolio/parkezy.webp',
           description:
             'A smart parking solution designed to support parking access, parking slot availability, automated allocation and digital payment management.',
         },
@@ -525,6 +533,7 @@ export const COLLABORATIONS = {
           name: 'GJ Concierge',
           subtitle: 'Hospitality & Service Management',
           domain: 'Hospitality & Guest Services',
+          imageSrc: '/assets/portfolio/gj_concierge.webp',
           description:
             'A digital hospitality solution designed to streamline guest services, service requests, QR-based interactions and operational coordination.',
         },

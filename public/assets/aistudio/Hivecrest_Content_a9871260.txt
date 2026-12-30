@@ -299,7 +299,7 @@ Through its development collaboration with GJ Global IT Ventures Private Limited
 The following products are part of the GJ Global portfolio and are presented separately from Hivecrest's in-house products.
 
 ## Education Management
-### GJ Edu – Education Management System
+### GJ – Education Management System
 A digital platform designed to support educational institution administration, including admissions, student records, attendance and academic management.
 ### GJ LMS – Learning Management System
 A digital learning platform designed to support online learning activities, academic content delivery and learning management.

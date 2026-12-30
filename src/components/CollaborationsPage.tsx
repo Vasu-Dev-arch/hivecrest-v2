@@ -133,17 +133,38 @@ export function CollaborationsPage({ onNavigate }: CollaborationsPageProps) {
                     {domain.products.map((product) => (
                       <article
                         key={product.name}
-                        className="flex flex-col rounded-sm border border-[#171411]/10 bg-[#FAF9F6] p-7"
+                        className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#171411]/10 bg-[#FAF9F6]"
                       >
-                        <h4 className="font-display text-xl font-semibold tracking-[-0.018em] text-[#171411]">
-                          {product.name}
-                        </h4>
-                        <div className="mt-1.5 text-[14px] font-medium text-[#A56A10]">
-                          {product.subtitle}
+                        {product.imageSrc ? (
+                          <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-[#171411]/8 bg-[#FFFFFF]">
+                            <img
+                              src={product.imageSrc}
+                              alt={`${product.name} — ${product.subtitle}`}
+                              loading="lazy"
+                              className="h-full w-full scale-[1.09] object-cover object-center transition-transform duration-300 group-hover:scale-[1.12]"
+                            />
+                          </div>
+                        ) : (
+                          <div className="relative flex aspect-[3/2] w-full flex-col items-center justify-center border-b border-[#171411]/8 bg-[#EFECE6] px-6 text-center">
+                            <span className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#171411]/80">
+                              {product.name}
+                            </span>
+                            <span className="mt-1.5 text-[12px] font-medium uppercase tracking-[0.08em] text-[#A56A10]">
+                              {product.domain}
+                            </span>
+                          </div>
+                        )}
+                        <div className="flex flex-1 flex-col p-7">
+                          <h4 className="font-display text-xl font-semibold tracking-[-0.018em] text-[#171411]">
+                            {product.name}
+                          </h4>
+                          <div className="mt-1.5 text-[14px] font-medium text-[#A56A10]">
+                            {product.subtitle}
+                          </div>
+                          <p className="mt-4 text-[15px] leading-[1.68] text-[#595147]">
+                            {product.description}
+                          </p>
                         </div>
-                        <p className="mt-4 text-[15px] leading-[1.68] text-[#595147]">
-                          {product.description}
-                        </p>
                       </article>
                     ))}
                   </div>
@@ -155,18 +176,39 @@ export function CollaborationsPage({ onNavigate }: CollaborationsPageProps) {
               {visibleProducts.map((product) => (
                 <article
                   key={product.name}
-                  className="animate-page-in flex flex-col rounded-sm border border-[#171411]/10 bg-[#FAF9F6] p-7"
+                  className="group animate-page-in flex h-full flex-col overflow-hidden rounded-sm border border-[#171411]/10 bg-[#FAF9F6]"
                 >
-                  <div className="text-[13px] font-medium text-[#595147]">{product.domain}</div>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.018em] text-[#171411]">
-                    {product.name}
-                  </h3>
-                  <div className="mt-1.5 text-[14px] font-medium text-[#A56A10]">
-                    {product.subtitle}
+                  {product.imageSrc ? (
+                    <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-[#171411]/8 bg-[#FFFFFF]">
+                      <img
+                        src={product.imageSrc}
+                        alt={`${product.name} — ${product.subtitle}`}
+                        loading="lazy"
+                        className="h-full w-full scale-[1.09] object-cover object-center transition-transform duration-300 group-hover:scale-[1.12]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative flex aspect-[3/2] w-full flex-col items-center justify-center border-b border-[#171411]/8 bg-[#EFECE6] px-6 text-center">
+                      <span className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#171411]/80">
+                        {product.name}
+                      </span>
+                      <span className="mt-1.5 text-[12px] font-medium uppercase tracking-[0.08em] text-[#A56A10]">
+                        {product.domain}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-7">
+                    <div className="text-[13px] font-medium text-[#595147]">{product.domain}</div>
+                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.018em] text-[#171411]">
+                      {product.name}
+                    </h3>
+                    <div className="mt-1.5 text-[14px] font-medium text-[#A56A10]">
+                      {product.subtitle}
+                    </div>
+                    <p className="mt-4 text-[15px] leading-[1.68] text-[#595147]">
+                      {product.description}
+                    </p>
                   </div>
-                  <p className="mt-4 text-[15px] leading-[1.68] text-[#595147]">
-                    {product.description}
-                  </p>
                 </article>
               ))}
             </div>

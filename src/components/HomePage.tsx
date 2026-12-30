@@ -1,6 +1,7 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
 import { COLLABORATIONS, COMPANY, IN_HOUSE_PLATFORMS } from '../data/hivecrest';
-import { ChoreographedBlock, useScrollProgress } from './Choreography';
+import { ChoreographedBlock, useReveal, useScrollProgress } from './Choreography';
 import { ContactSection } from './ContactSection';
 import { HexSphereArt } from './HexSphereArt';
 import { LivingWaveCanvas } from './LivingWaveCanvas';
@@ -13,6 +14,8 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const { ref: collabRef, progress: collabProgress } = useScrollProgress();
+  const { ref: founderRef, visible: founderVisible } = useReveal(0.08);
+  const [founderExpanded, setFounderExpanded] = useState(false);
   const domainNames = COLLABORATIONS.domains.map((d) => d.name);
 
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string, sectionId?: string) => {
@@ -295,58 +298,148 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. A MESSAGE FROM THE FOUNDER — Mask-Rise Quote Stage on Warm Bronze-Charcoal */}
-      <section className="relative overflow-hidden bg-[#1B1713] py-24 text-[#F5F2EC] sm:py-28 lg:py-32">
-        <div className="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true">
+      {/* Curved horizon wave transition from Our Works into Warm Bronze-Charcoal Founder Stage */}
+      <div className="relative -mb-px bg-[#F2F1EE]" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" fill="none" className="block h-[38px] w-full sm:h-[56px] lg:h-[72px]" preserveAspectRatio="none">
+          <path d="M0 16C300 68 620 4 980 42C1190 64 1340 34 1440 12V72H0V16Z" fill="#1B1713" />
+          <path
+            d="M0 16C300 68 620 4 980 42C1190 64 1340 34 1440 12"
+            stroke="#E9B12A"
+            strokeOpacity="0.45"
+            strokeWidth="1.2"
+          />
+        </svg>
+      </div>
+
+      {/* 4. A MESSAGE FROM THE FOUNDER — Minimal Editorial Split with Large Left Feature Portrait */}
+      <section
+        id="founder"
+        ref={founderRef}
+        data-visible={founderVisible ? 'true' : 'false'}
+        className="founder-section relative scroll-mt-[68px] overflow-hidden bg-[#1B1713] py-24 text-[#F5F2EC] sm:py-28 lg:py-36"
+      >
+        <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
           <LivingWaveCanvas tone="dark" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <ChoreographedBlock variant="strata-up">
-            <h2 className="font-display text-[clamp(1.6rem,2.4vw,2rem)] font-medium tracking-[-0.02em] text-[#E9B12A]">
-              {COMPANY.founder.heading}
-            </h2>
-          </ChoreographedBlock>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left: Feature portrait image (large, uncropped studio photograph) + minimal caption */}
+            <div className="flex flex-col items-center lg:col-span-5 lg:items-start">
+              <div className="founder-portrait-reveal relative flex aspect-square w-full max-w-[290px] items-center justify-center sm:max-w-[340px] lg:max-w-[380px]">
+                {/* Soft breathing warm bronze halo */}
+                <div
+                  aria-hidden="true"
+                  className="founder-halo pointer-events-none absolute left-1/2 top-1/2 h-[108%] w-[108%] rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(233,177,42,0.22) 0%, rgba(200,136,22,0.08) 46%, rgba(27,23,19,0) 72%)',
+                  }}
+                />
 
-          <ChoreographedBlock variant="mask-quote" delayMs={100} className="mt-8">
-            <blockquote className="max-w-4xl font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-semibold leading-[1.16] tracking-[-0.026em] text-[#FAF9F6]">
-              {COMPANY.founder.quote}
-            </blockquote>
-          </ChoreographedBlock>
+                {/* Offset architectural brass arc */}
+                <svg
+                  viewBox="0 0 420 420"
+                  aria-hidden="true"
+                  className="founder-arc-reveal pointer-events-none absolute -inset-6 h-[calc(100%+48px)] w-[calc(100%+48px)]"
+                >
+                  <circle
+                    cx="210"
+                    cy="210"
+                    r="202"
+                    fill="none"
+                    stroke="#E9B12A"
+                    strokeOpacity="0.32"
+                    strokeWidth="1"
+                    strokeDasharray="195 115 85 115"
+                  />
+                  <circle
+                    cx="210"
+                    cy="8"
+                    r="3.2"
+                    fill="#E9B12A"
+                    fillOpacity="0.88"
+                  />
+                </svg>
 
-          <div className="mt-12 grid grid-cols-1 gap-10 border-t border-white/12 pt-10 lg:grid-cols-12 lg:gap-12">
-            <ChoreographedBlock variant="strata-up" delayMs={140} className="space-y-5 lg:col-span-8">
-              {COMPANY.founder.paragraphs.map((paragraph, i) => (
-                <p key={i} className="max-w-[65ch] text-[15px] leading-[1.78] text-[#CFC6B9] sm:text-[16px]">
-                  {paragraph}
-                </p>
-              ))}
-            </ChoreographedBlock>
+                {/* Feature photograph */}
+                <div className="relative h-full w-full overflow-hidden rounded-full bg-[#241E18] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)]">
+                  <img
+                    src={COMPANY.founder.portraitSrc}
+                    alt={`${COMPANY.founder.name}, ${COMPANY.founder.role}`}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              </div>
 
-            <ChoreographedBlock variant="slide-right" delayMs={200} className="flex flex-col justify-end lg:col-span-4">
-              <div className="border-t border-[#E9B12A]/45 pt-6">
-                <div className="flex items-center gap-4">
-                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full bg-[#1B1713] p-1 ring-1 ring-[#C88816]/40 sm:h-28 sm:w-28 md:h-32 md:w-32">
-                    <img
-                      src={COMPANY.founder.portraitSrc}
-                      alt={`${COMPANY.founder.name}, ${COMPANY.founder.role}`}
-                      className="h-full w-full rounded-full object-cover object-center"
-                    />
-                  </div>
-                  <div>
-                    <div className="font-display text-xl font-semibold tracking-[-0.015em] text-[#FAF9F6]">
-                      {COMPANY.founder.name}
-                    </div>
-                    <div className="mt-1 text-[14px] text-[#E9B12A]">
-                      {COMPANY.founder.role}
-                    </div>
-                    <div className="mt-1 text-[14px] text-[#B6ACA0]">
-                      {COMPANY.founder.org}
-                    </div>
+              <div className="founder-caption-reveal mt-8 text-center lg:pl-2 lg:text-left">
+                <div className="font-display text-[21px] font-semibold tracking-[-0.02em] text-[#FAF9F6]">
+                  {COMPANY.founder.name}
+                </div>
+                <div className="mt-1 text-[14px] text-[#E9B12A]">
+                  {COMPANY.founder.role}
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Minimal message stage with subtle vertical brass spine */}
+            <div className="relative lg:col-span-7 lg:pl-12">
+              <div
+                aria-hidden="true"
+                className="founder-spine pointer-events-none absolute bottom-2 left-0 top-2 hidden w-px bg-gradient-to-b from-[#E9B12A]/65 via-[#C88816]/30 to-white/5 lg:block"
+              />
+
+              <h2 className="founder-copy-step founder-copy-1 font-display text-[17px] font-medium tracking-[-0.01em] text-[#E9B12A]">
+                {COMPANY.founder.heading}
+              </h2>
+
+              <blockquote className="founder-copy-step founder-copy-2 mt-5 max-w-[18ch] font-display text-[clamp(1.85rem,3.3vw,2.85rem)] font-semibold leading-[1.15] tracking-[-0.026em] text-[#FAF9F6]">
+                {COMPANY.founder.quote}
+              </blockquote>
+
+              <p className="founder-copy-step founder-copy-3 mt-7 max-w-[54ch] text-[16px] leading-[1.78] text-[#D8D0C5] sm:text-[17px]">
+                {COMPANY.founder.paragraphs[0]}
+              </p>
+
+              {/* Expandable full note (keeps homepage serene while preserving every word verbatim) */}
+              <div
+                id="founder-full-message"
+                className="founder-accordion"
+                data-open={founderExpanded ? 'true' : 'false'}
+                aria-hidden={!founderExpanded}
+              >
+                <div>
+                  <div className="space-y-5 pt-5">
+                    {COMPANY.founder.paragraphs.slice(1).map((paragraph, i) => (
+                      <p
+                        key={i}
+                        className="max-w-[54ch] text-[16px] leading-[1.78] text-[#CFC6B9] sm:text-[17px]"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
                   </div>
                 </div>
               </div>
-            </ChoreographedBlock>
+
+              <div className="founder-copy-step founder-copy-4 mt-8">
+                <button
+                  type="button"
+                  aria-expanded={founderExpanded}
+                  aria-controls="founder-full-message"
+                  onClick={() => setFounderExpanded((prev) => !prev)}
+                  className="group inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-[#E9B12A] transition-colors hover:text-[#F6D23B]"
+                >
+                  <span>{founderExpanded ? 'Show less' : 'Read full message'}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-300 ${
+                      founderExpanded ? 'rotate-180' : 'rotate-0'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -229,12 +229,12 @@
 
 .motion-mask-quote {
   opacity: 0;
-  transform: translate3d(0, 38px, 0);
-  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 26px, 0);
+  clip-path: inset(0 0 12% 0);
   transition:
-    transform 920ms cubic-bezier(0.16, 1, 0.3, 1),
-    clip-path 920ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 700ms ease;
+    transform 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 640ms ease;
 }
 .motion-mask-quote[data-visible="true"] {
   opacity: 1;
@@ -272,6 +272,97 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
+/* Hexagonal honeycomb sphere living choreography */
+@keyframes hex-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hex-orbit-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hex-cell-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hex-sun-sweep {
+  0%, 100% {
+    opacity: 0.04;
+  }
+  42% {
+    opacity: 0.42;
+  }
+  65% {
+    opacity: 0.12;
+  }
+}
+
+.hex-orbit-slow {
+  animation: hex-orbit-spin 64s linear infinite;
+  transform-origin: center;
+}
+
+.hex-orbit-reverse {
+  animation: hex-orbit-spin-rev 86s linear infinite;
+  transform-origin: center;
+}
+
+.hex-cell-wrap {
+  animation: hex-cell-enter 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hex-cell-wrap:hover {
+  transform: scale(1.09);
+}
+
+.hex-facet {
+  transition: filter 220ms ease;
+}
+
+.hex-cell-wrap:hover .hex-facet {
+  filter: brightness(1.16);
+}
+
+.hex-sheen {
+  opacity: 0.04;
+  animation: hex-sun-sweep 6.8s ease-in-out infinite;
+}
+
+.hex-sheen-0 {
+  animation-delay: 0s;
+}
+.hex-sheen-1 {
+  animation-delay: 1.15s;
+}
+.hex-sheen-2 {
+  animation-delay: 2.3s;
+}
+.hex-sheen-3 {
+  animation-delay: 3.45s;
+}
+
 /* Honor reduced motion preference completely */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -286,8 +377,17 @@
   .animate-hero-1,
   .animate-hero-2,
   .animate-hero-3,
-  .animate-hero-4 {
+  .animate-hero-4,
+  .hex-orbit-slow,
+  .hex-orbit-reverse,
+  .hex-cell-wrap,
+  .hex-sheen {
     animation: none !important;
+  }
+
+  .hex-cell-wrap {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .motion-shutter-x,

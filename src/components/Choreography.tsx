@@ -27,7 +27,7 @@ const VARIANT_CLASS: Record<MotionVariant, string> = {
   'plinth-settle': 'motion-plinth-settle',
 };
 
-export function useReveal(threshold = 0.14) {
+export function useReveal(threshold = 0.05) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -46,7 +46,7 @@ export function useReveal(threshold = 0.14) {
     }
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+    if (rect.top < window.innerHeight * 0.96) {
       setVisible(true);
       return;
     }
@@ -54,14 +54,14 @@ export function useReveal(threshold = 0.14) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             setVisible(true);
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold, rootMargin: '0px 0px -32px 0px' }
     );
 
     observer.observe(node);
@@ -77,7 +77,7 @@ export function ChoreographedBlock({
   delayMs = 0,
   className = '',
   children,
-  threshold = 0.12,
+  threshold = 0.05,
 }: ChoreographedBlockProps) {
   const { ref, visible } = useReveal(threshold);
 

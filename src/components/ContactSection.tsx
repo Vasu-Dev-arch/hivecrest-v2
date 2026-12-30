@@ -52,7 +52,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[#171411]/10 bg-[#FAF9F6] py-24 text-[#171411] sm:py-28 lg:py-32"
+      className="relative scroll-mt-[68px] border-t border-[#171411]/10 bg-[#FAF9F6] py-24 text-[#171411] sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
@@ -159,7 +159,7 @@ export function ContactSection() {
                         placeholder="Your name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        className="mt-2 block w-full rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#6F665B]/70 transition-colors focus:border-[#C88816] focus:outline-none"
+                        className="mt-2 block min-h-[46px] w-full rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-base text-[#171411] placeholder:text-[#6F665B]/70 transition-colors focus:border-[#C88816] focus:outline-none sm:text-sm"
                       />
                       {errors.name && (
                         <p id="contact-name-error" className="mt-1.5 text-[13px] font-medium text-[#9A3412]">
@@ -184,7 +184,7 @@ export function ContactSection() {
                         placeholder="you@company.com"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        className="mt-2 block w-full rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#6F665B]/70 transition-colors focus:border-[#C88816] focus:outline-none"
+                        className="mt-2 block min-h-[46px] w-full rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-base text-[#171411] placeholder:text-[#6F665B]/70 transition-colors focus:border-[#C88816] focus:outline-none sm:text-sm"
                       />
                       {errors.email && (
                         <p id="contact-email-error" className="mt-1.5 text-[13px] font-medium text-[#9A3412]">
@@ -203,7 +203,7 @@ export function ContactSection() {
                       name="topic"
                       value={values.topic}
                       onChange={(e) => setValues((prev) => ({ ...prev, topic: e.target.value }))}
-                      className="mt-2 block w-full rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-[15px] text-[#171411] transition-colors focus:border-[#C88816] focus:outline-none"
+                      className="mt-2 block min-h-[46px] w-full rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-base text-[#171411] transition-colors focus:border-[#C88816] focus:outline-none sm:text-sm"
                     >
                       <option value="General Inquiry">General Inquiry</option>
                       {IN_HOUSE_PLATFORMS.map((platform) => (
@@ -233,7 +233,7 @@ export function ContactSection() {
                       placeholder="Tell us about your operational requirements or question."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className="mt-2 block w-full resize-y rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#6F665B]/70 transition-colors focus:border-[#C88816] focus:outline-none"
+                      className="mt-2 block min-h-[46px] w-full resize-y rounded-sm border border-[#171411]/18 bg-[#FAF9F6] px-4 py-3 text-base text-[#171411] placeholder:text-[#6F665B]/70 transition-colors focus:border-[#C88816] focus:outline-none sm:text-sm"
                     />
                     {errors.message && (
                       <p id="contact-message-error" className="mt-1.5 text-[13px] font-medium text-[#9A3412]">

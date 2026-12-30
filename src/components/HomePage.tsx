@@ -1,7 +1,8 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { COLLABORATIONS, COMPANY, IN_HOUSE_PLATFORMS } from '../data/hivecrest';
 import { ChoreographedBlock, useScrollProgress } from './Choreography';
 import { ContactSection } from './ContactSection';
+import { HexSphereArt } from './HexSphereArt';
 import { LivingWaveCanvas } from './LivingWaveCanvas';
 import { PlatformSchematic } from './PlatformSchematics';
 import { DpiitEmblem, ItntEmblem } from './RecognitionEmblems';
@@ -21,107 +22,143 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="animate-page-in">
-      {/* 1. LIVING HERO — Warm Alabaster Canvas + Continuous Wave Strata + Sculpted Crest */}
-      <section className="relative overflow-hidden bg-[#F2F1EE] pb-12 pt-8 sm:pb-16 sm:pt-10 lg:flex lg:min-h-[calc(100svh-124px)] lg:items-center lg:pb-10 lg:pt-8">
-        {/* Continuous living ambient wave field */}
-        <div className="pointer-events-none absolute inset-0 opacity-95" aria-hidden="true">
+      {/* 1. MINIMAL LIVING HERO — Tagline Statement + Animated Hexagonal Metallic Sphere */}
+      <section className="relative overflow-hidden bg-[#FAF9F6] pb-14 pt-8 sm:pb-16 sm:pt-10 lg:flex lg:min-h-[calc(100svh-88px)] lg:items-center lg:pb-12 lg:pt-8">
+        {/* Subtle living ambient wave strata flowing quietly behind the hero */}
+        <div className="pointer-events-none absolute inset-0 opacity-65" aria-hidden="true">
           <LivingWaveCanvas tone="light" />
         </div>
 
         <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            {/* Left: Confident editorial statement */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            {/* Left: Minimal, commanding hero copy */}
             <div className="lg:col-span-7">
-              <h1 className="animate-hero-1 font-display text-[clamp(2.45rem,4.9vw,4.45rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#171411]">
-                {COMPANY.legalName}
+              <h1 className="animate-hero-1 max-w-[20ch] font-display text-[clamp(2.55rem,4.9vw,4.55rem)] font-semibold leading-[1.04] tracking-[-0.032em] text-[#14110E]">
+                {COMPANY.tagline}
               </h1>
 
-              <p
-                style={{ textWrap: 'balance' }}
-                className="animate-hero-2 mt-6 max-w-lg font-display text-[clamp(1.25rem,2vw,1.65rem)] font-normal leading-[1.35] tracking-[-0.015em] text-[#595147]"
-              >
-                {COMPANY.tagline}
+              <p className="animate-hero-2 mt-7 max-w-[46ch] text-[16px] leading-[1.68] text-[#595147] sm:text-[18px]">
+                {COMPANY.legalName} — intelligent software, automation systems, and enterprise platforms.
               </p>
 
-              <p className="animate-hero-3 mt-6 max-w-[58ch] text-[15px] leading-[1.72] text-[#595147] sm:text-[16px]">
-                {COMPANY.about}
-              </p>
-
-              <div className="animate-hero-4 mt-9 flex flex-wrap items-center gap-6">
+              <div className="animate-hero-3 mt-10 flex flex-wrap items-center gap-7">
                 <a
                   href="/#works"
                   onClick={(e) => handleLink(e, '/', 'works')}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-sm bg-[#171411] px-7 py-3.5 text-[14px] font-medium text-[#FAF9F6] transition-colors duration-200 hover:bg-[#C88816] hover:text-[#171411]"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-sm bg-[#14110E] px-7 py-3.5 text-[14px] font-medium text-[#FAF9F6] transition-colors duration-200 hover:bg-[#C88816] hover:text-[#14110E]"
                 >
                   <span>Explore Our Works</span>
-                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
                 <a
-                  href="/#contact"
-                  onClick={(e) => handleLink(e, '/', 'contact')}
+                  href="/#about"
+                  onClick={(e) => handleLink(e, '/', 'about')}
                   className="nav-underline inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-[#171411] transition-colors hover:text-[#A56A10]"
                 >
-                  <span>Get in Touch</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span>About Us</span>
+                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            {/* Right: Living sculpted crest sphere (attached brand logo, unclipped & seamlessly blended) */}
+            {/* Right: Premium animated metallic hexagonal sphere */}
             <div className="flex items-center justify-center lg:col-span-5 lg:justify-end">
-              <div className="relative flex aspect-square w-full max-w-[330px] items-center justify-center sm:max-w-[400px] lg:max-w-[450px]">
-                {/* Warm sunlit ambient halo breathing softly behind the crest */}
-                <div
-                  aria-hidden="true"
-                  className="animate-crest-glow pointer-events-none absolute inset-4 rounded-full"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 50% 34%, rgba(246,210,59,0.28) 0%, rgba(200,136,22,0.12) 44%, rgba(242,241,238,0) 74%)',
-                  }}
-                />
-                {/* Fine architectural meridian rings sized generously outside the full silhouette */}
+              <HexSphereArt />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. ABOUT US — Second Section: Company Story + Sculpted Brand Emblem */}
+      <section
+        id="about"
+        className="relative scroll-mt-[68px] border-t border-[#171411]/10 bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32"
+      >
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left: Sculpted metallic wave sphere emblem (company logo) */}
+            <ChoreographedBlock
+              variant="slide-left"
+              className="flex items-center justify-center lg:col-span-5"
+            >
+              <div className="relative flex aspect-square w-full max-w-[300px] items-center justify-center sm:max-w-[360px]">
                 <svg
-                  viewBox="0 0 420 420"
+                  viewBox="0 0 400 400"
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full"
                 >
-                  <circle cx="210" cy="210" r="202" fill="none" stroke="#171411" strokeOpacity="0.08" strokeWidth="1" />
+                  <circle cx="200" cy="200" r="190" fill="none" stroke="#171411" strokeOpacity="0.09" strokeWidth="1" />
                   <circle
-                    cx="210"
-                    cy="210"
-                    r="186"
+                    cx="200"
+                    cy="200"
+                    r="172"
                     fill="none"
                     stroke="#C88816"
-                    strokeOpacity="0.24"
+                    strokeOpacity="0.28"
                     strokeWidth="1"
-                    strokeDasharray="4 6"
+                    strokeDasharray="4 7"
                   />
                 </svg>
-
-                {/* Actual attached logo seamlessly blended directly against the alabaster canvas */}
                 <div
-                  className="animate-crest-float mix-blend-multiply relative flex aspect-square w-[94%] items-center justify-center p-4"
+                  className="mix-blend-multiply relative flex aspect-square w-[90%] items-center justify-center p-3"
                   style={{
-                    WebkitMaskImage: 'radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)',
-                    maskImage: 'radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)',
+                    WebkitMaskImage: 'radial-gradient(circle at 50% 50%, #000 42%, transparent 66%)',
+                    maskImage: 'radial-gradient(circle at 50% 50%, #000 42%, transparent 66%)',
                   }}
                 >
                   <img
                     src={COMPANY.logoSrc}
-                    alt="Hivecrest Technologies sculpted metallic wave sphere logo"
+                    alt={`${COMPANY.legalName} sculpted metallic wave sphere logo`}
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-contain object-center"
                     style={{ clipPath: 'inset(14% 0% 14% 0%)', transform: 'scale(1.14)' }}
                   />
                 </div>
               </div>
+            </ChoreographedBlock>
+
+            {/* Right: Company introduction */}
+            <div className="lg:col-span-7">
+              <ChoreographedBlock variant="strata-up">
+                <h2 className="font-display text-[clamp(2.1rem,4vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.028em] text-[#171411]">
+                  About Us
+                </h2>
+                <div className="brass-rule mt-5 h-px w-24" aria-hidden="true" />
+              </ChoreographedBlock>
+
+              <ChoreographedBlock variant="strata-up" delayMs={90}>
+                <p className="mt-7 max-w-[60ch] text-[17px] leading-[1.78] text-[#3A3128] sm:text-[18px]">
+                  {COMPANY.about}
+                </p>
+              </ChoreographedBlock>
+
+              <ChoreographedBlock
+                variant="aperture"
+                delayMs={160}
+                className="mt-10 grid grid-cols-1 gap-6 border-t border-[#171411]/12 pt-8 sm:grid-cols-2 sm:gap-8"
+              >
+                <div>
+                  <div className="text-[13px] font-medium text-[#595147]">Core Focus</div>
+                  <div className="mt-2 font-display text-[17px] font-medium leading-snug text-[#171411]">
+                    Intelligent Software · Automation Systems · Enterprise Platforms
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-[13px] font-medium text-[#595147]">Registered Office</div>
+                  <div className="mt-2 flex items-start gap-2 text-[15px] leading-relaxed text-[#171411]">
+                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C88816]" aria-hidden="true" />
+                    <span>{COMPANY.address}</span>
+                  </div>
+                </div>
+              </ChoreographedBlock>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Curved horizon wave transition from Alabaster Hero into Obsidian Vision & Mission */}
+      {/* Curved horizon wave transition from About Us into Obsidian Vision & Mission */}
       <div className="relative -mb-px bg-[#F2F1EE]" aria-hidden="true">
         <svg viewBox="0 0 1440 64" fill="none" className="block h-[36px] w-full sm:h-[52px] lg:h-[64px]" preserveAspectRatio="none">
           <path d="M0 32C320 68 560 4 900 28C1140 44 1320 18 1440 8V64H0V32Z" fill="#14110E" />
@@ -134,10 +171,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </svg>
       </div>
 
-      {/* 2. VISION & MISSION — Immediately after Hero, Distinct Headings, Shutter + Staggered Strata */}
+      {/* 3. VISION & MISSION — Third Section, Distinct Headings, Shutter + Staggered Strata */}
       <section
         id="vision-mission"
-        className="relative bg-[#14110E] py-24 text-[#F5F2EC] sm:py-28 lg:py-32"
+        className="relative scroll-mt-[68px] bg-[#14110E] py-24 text-[#F5F2EC] sm:py-28 lg:py-32"
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           {/* Distinct heading: Our Vision */}
@@ -195,7 +232,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 3. OUR WORKS — Minimal Homepage Showcase (deep modules live on dedicated subpages) */}
-      <section id="works" className="relative bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32">
+      <section id="works" className="relative scroll-mt-[68px] bg-[#F2F1EE] py-24 text-[#171411] sm:py-28 lg:py-32">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <ChoreographedBlock
             variant="strata-up"
@@ -289,7 +326,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <ChoreographedBlock variant="slide-right" delayMs={200} className="flex flex-col justify-end lg:col-span-4">
               <div className="border-t border-[#E9B12A]/45 pt-6">
                 <div className="flex items-center gap-4">
-                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full bg-[#1B1713] p-1 ring-1 ring-[#E9B12A]/45 sm:h-28 sm:w-28">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full bg-[#1B1713] p-1 ring-1 ring-[#C88816]/40 sm:h-28 sm:w-28 md:h-32 md:w-32">
                     <img
                       src={COMPANY.founder.portraitSrc}
                       alt={`${COMPANY.founder.name}, ${COMPANY.founder.role}`}

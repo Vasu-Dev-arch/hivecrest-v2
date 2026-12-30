@@ -30,7 +30,7 @@ test('normalizes and resolves every application route', () => {
   assert.deepEqual(resolveRoute('/collaborations'), { view: 'collaborations' });
   assert.deepEqual(resolveRoute('/privacy'), { view: 'privacy' });
   assert.deepEqual(resolveRoute('/terms'), { view: 'terms' });
-  assert.deepEqual(resolveRoute('/unknown-path'), { view: 'home' });
+  assert.deepEqual(resolveRoute('/unknown-path'), { view: 'not-found' });
 });
 
 test('generates accurate page titles for routes', () => {
@@ -40,6 +40,7 @@ test('generates accurate page titles for routes', () => {
     getPageTitle({ view: 'platform', platformId: 'hims' }),
     /Hospital Information Management System \(HIMS\)/
   );
+  assert.match(getPageTitle({ view: 'not-found' }), /^Page Not Found/);
 });
 
 test('content inventory matches source document exactly', () => {

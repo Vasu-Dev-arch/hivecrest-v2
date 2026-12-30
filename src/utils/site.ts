@@ -5,7 +5,8 @@ export type AppRoute =
   | { view: 'platform'; platformId: 'fleet-management-system' | 'service-desk' | 'hims' }
   | { view: 'collaborations' }
   | { view: 'privacy' }
-  | { view: 'terms' };
+  | { view: 'terms' }
+  | { view: 'not-found' };
 
 export function normalizePathname(rawPath: string): string {
   const withoutHash = rawPath.startsWith('#') ? rawPath.slice(1) : rawPath;
@@ -32,7 +33,7 @@ export function resolveRoute(pathname: string): AppRoute {
     case '/terms':
       return { view: 'terms' };
     default:
-      return { view: 'home' };
+      return { view: 'not-found' };
   }
 }
 
@@ -50,6 +51,8 @@ export function getPageTitle(route: AppRoute): string {
       return `Privacy Policy · ${COMPANY.headerName}`;
     case 'terms':
       return `Terms of Use · ${COMPANY.headerName}`;
+    case 'not-found':
+      return `Page Not Found · ${COMPANY.headerName}`;
   }
 }
 

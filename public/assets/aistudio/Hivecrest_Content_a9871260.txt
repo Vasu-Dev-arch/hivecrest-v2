@@ -1,0 +1,338 @@
+Hivecrest Technologies Private Limited
+
+Turning your problems into remarkable solutions.
+
+About the company
+
+Hivecrest Technologies Private Limited is a technology-driven startup specialising in intelligent software, automation systems, and enterprise platforms. We bring together engineering expertise and business understanding under our guiding principle, “Turning your problems into remarkable solutions.”
+
+176/2A, Kumarapalayam, Namakkal-638007
+hivecrest.technologies@gmail.com
+
+Our Vision
+To become a globally recognised technology company that shapes the future of businesses through innovation, intelligence, and digital excellence.
+
+Our Mission
+
+1. Build transformative technology products that redefine how businesses operate, innovate, and scale.
+2. Make intelligent technologies accessible to organisations of every size.
+3. Drive continuous innovation through research, engineering excellence, and forward-thinking solutions.
+4. Create exceptional customer value through scalable, reliable, and future-ready technologies.
+5. Build a globally competitive technology ecosystem that creates lasting economic and societal impact.
+
+DPIIT – Recognised Startup
+Incubated at iTNT Hub
+
+### A Message from the Founder
+
+**“Great innovations begin with the courage to solve real problems.”**
+
+Throughout my journey as an engineer, I have had the opportunity to work on challenging projects, develop new products, and experience firsthand how technology can solve real-world problems.
+
+One of the most valuable lessons I have learned is that meaningful innovation begins with understanding a problem, not simply building a solution.
+
+That belief inspired me to establish Hivecrest Technologies. For me, Hivecrest is more than a business — it is an opportunity to turn ideas into impact, bring talented people together, and create technology that genuinely makes a difference.
+
+As we grow, my ambition is to build a company that people trust, customers value, and our team feels proud to be part of.
+
+**Pooveandhan Elangovan**  
+Founder & Chief Executive Officer  
+Hivecrest Technologies Private Limited
+
+
+Our Works
+# 1. Fleet Management System
+
+### Complete Visibility. Smarter Fleet Operations. Better Control.
+
+**Overview**
+
+The Hivecrest Fleet Management System is an integrated enterprise platform designed to streamline and manage end-to-end fleet and transportation operations. It provides organizations with a centralized environment to monitor vehicles, manage drivers, coordinate trips, maintain statutory documentation, oversee maintenance activities and track financial performance.
+
+The platform brings multiple operational functions together, helping fleet operators improve coordination, minimize manual administration and gain better visibility into their transportation activities.
+
+### Key Modules & Capabilities
+
+**1. Fleet & Vehicle Management**
+
+- Centralized vehicle registration and profile management.
+- Vehicle availability and status monitoring.
+- Driver-to-vehicle allocation.
+- Vehicle document storage and tracking.
+- Fleet utilization and performance monitoring.
+
+**2. Trip & Transportation Management**
+
+- Transportation booking and trip scheduling.
+- Trip allocation and delivery coordination.
+- Contract-based and spot booking management.
+- Trip status and turnaround monitoring.
+- Proof of delivery management.
+
+**3. Driver & Crew Management**
+
+- Driver and crew profile management.
+- Driver allocation and scheduling.
+- Driver advances, allowances and settlements.
+- Crew assignment and operational records.
+
+**4. Document & Compliance Management**
+
+- Vehicle RC and insurance tracking.
+- Fitness certificate and permit monitoring.
+- PUC and road tax documentation.
+- Document expiry alerts and tracking.
+- Automated extraction of vehicle information from uploaded documents.
+
+**5. Maintenance Management**
+
+- Preventive maintenance scheduling.
+- Vehicle inspection records.
+- Breakdown and service history.
+- Maintenance work orders.
+- Maintenance activity tracking.
+
+**6. Financial Management**
+
+- Freight billing and payment tracking.
+- Trip-wise expense management.
+- Fuel expense reconciliation.
+- Toll expense tracking.
+- Trip profitability analysis.
+
+**7. Analytics & Reporting**
+
+- Fleet performance dashboards.
+- Vehicle utilization reports.
+- Operational performance monitoring.
+- Financial and expense reports.
+- Business insights for management decisions.
+
+### Business Value
+
+- Centralizes fleet operations on a unified platform.
+- Improves vehicle and driver visibility.
+- Simplifies documentation and compliance tracking.
+- Reduces manual administrative processes.
+- Supports better cost control and operational decisions.
+
+---
+
+# 2. Service Desk
+
+### Turning Every Customer Call into Better Service Experiences.
+
+**Overview**
+
+Hivecrest Service Desk is an AI-powered call intelligence and ICRE development platform designed for automotive service centres and workshops.
+
+Customer interactions play an important role in service quality and customer satisfaction. However, manually evaluating calls, identifying communication gaps and monitoring service advisor performance can be challenging.
+
+Service Desk transforms customer conversations into structured information and actionable insights. It helps service managers understand interaction quality, identify improvement opportunities and strengthen customer engagement through intelligent call analysis.
+
+### Key Modules & Capabilities
+
+**1. MOM AI Transcription**
+
+- Converts recorded customer calls into structured text.
+- Generates searchable call transcripts.
+- Helps service teams review customer conversations.
+- Supports structured documentation of customer interactions.
+
+**2. Tone Analysis**
+
+- Identifies communication tone during customer interactions.
+- Highlights calm, harsh and neutral communication patterns.
+- Helps evaluate the quality of customer conversations.
+- Supports identification of communication improvement areas.
+
+**3. Call Classification**
+
+- Categorizes calls into technical, non-technical and feedback-related interactions.
+- Organizes customer conversations for easier analysis.
+- Helps identify recurring customer concerns.
+- Supports structured call monitoring.
+
+**4. Actionable Reports & Insights**
+
+- Generates structured call analysis reports.
+- Provides role-based reporting for service managers.
+- Highlights communication gaps and improvement areas.
+- Supports informed service management decisions.
+
+**5. ICRE Performance Insights**
+
+- Helps evaluate individual ICRE communication performance.
+- Identifies potential training requirements.
+- Supports continuous improvement in customer engagement.
+- Provides insights into service communication quality.
+
+**6. Repeated Call Prevention**
+
+- Identifies repeated customer outreach patterns.
+- Helps monitor unnecessary follow-up interactions.
+- Supports improved customer communication coordination.
+- Encourages more efficient service operations.
+
+**7. Customer Interaction Intelligence**
+
+- Converts customer call data into structured insights.
+- Helps service teams understand communication patterns.
+- Supports better customer engagement strategies.
+- Improves visibility into service interaction performance.
+
+### Business Value
+
+- Improves customer communication quality.
+- Strengthens ICRE performance monitoring.
+- Reduces unnecessary repeated customer interactions.
+- Helps identify employee training requirements.
+- Enables data-driven service management.
+- Supports better customer service experiences.
+
+---
+
+# 3. Hospital Information Management System (HIMS)
+
+### Connected Healthcare. Streamlined Hospital Operations.
+
+**Overview**
+
+The Hivecrest Hospital Information Management System (HIMS) is an integrated digital platform designed to streamline hospital administration, patient information management and clinical workflows.
+
+Managing multiple hospital departments, patient records, appointments, billing and administrative activities can create operational complexity.
+
+HIMS brings these essential functions together through a centralized platform, enabling healthcare organizations to manage patient-related information and coordinate departmental operations more efficiently.
+
+### Key Modules & Capabilities
+
+**1. Patient Registration & Management**
+
+- Digital patient registration.
+- Centralized patient profiles.
+- Patient information management.
+- Patient history and record accessibility.
+- Organized patient data management.
+
+**2. Outpatient Management (OP)**
+
+- OP registration and patient management.
+- Appointment scheduling.
+- Consultation workflow management.
+- OP billing and payment records.
+- Outpatient activity tracking.
+
+**3. Inpatient Management (IP)**
+
+- Patient admission management.
+- Inpatient record maintenance.
+- Patient transfer management.
+- Discharge workflow management.
+- Inpatient operational coordination.
+
+**4. Electronic Medical Records (EMR)**
+
+- Centralized electronic patient records.
+- Clinical documentation management.
+- Patient medical history.
+- Organized healthcare information.
+- Improved accessibility to patient records.
+
+**5. Doctor & Staff Management**
+
+- Doctor profile management.
+- Healthcare professional information.
+- Staff scheduling.
+- Departmental access management.
+- Staff administration.
+
+**6. Pharmacy Management**
+
+- Medicine inventory management.
+- Pharmacy stock monitoring.
+- Medicine dispensing records.
+- Pharmacy operational management.
+
+**7. Laboratory Management**
+
+- Laboratory test request management.
+- Sample tracking.
+- Laboratory reporting.
+- Organized laboratory workflows.
+
+**8. Billing & Financial Management**
+
+- Patient billing management.
+- Payment tracking.
+- Financial record maintenance.
+- Billing-related operational reporting.
+
+**9. Reports & Analytics**
+
+- Hospital operational reports.
+- Administrative dashboards.
+- Departmental performance insights.
+- Patient-related reporting.
+- Management information for decision-making.
+
+**10. Integrated Hospital Operations**
+
+- Centralized departmental workflows.
+- Coordinated administrative operations.
+- Connected patient information management.
+- Improved information accessibility across hospital functions.
+
+### Business Value
+
+- Digitizes essential hospital operations.
+- Improves patient information management.
+- Reduces administrative complexity.
+- Streamlines clinical and departmental workflows.
+- Supports coordinated hospital management.
+- Improves operational visibility and reporting.
+
+---
+
+# 4. Development Collaboration – GJ Global Product Portfolio
+### Expanding Enterprise Technology Capabilities Through Collaboration
+Through its development collaboration with GJ Global IT Ventures Private Limited, Hivecrest Technologies extends its technology offerings across additional enterprise domains.
+The following products are part of the GJ Global portfolio and are presented separately from Hivecrest's in-house products.
+
+## Education Management
+### GJ Edu – Education Management System
+A digital platform designed to support educational institution administration, including admissions, student records, attendance and academic management.
+### GJ LMS – Learning Management System
+A digital learning platform designed to support online learning activities, academic content delivery and learning management.
+
+## HR & Workforce Management
+### Attendix – Smart Attendance Management
+A workforce attendance management solution designed to support employee attendance tracking and organizational workforce monitoring.
+### PeopleOps Pro – HR & Workforce Management
+An enterprise platform designed to support human resource administration, employee management and workforce operations.
+
+## Retail & Commerce
+### BizPro – Retail & Business Management
+A business management solution designed to support digital retail operations and day-to-day business management activities.
+
+## Asset & Facility Management
+### AssetPro – Asset Management System
+A centralized solution designed to support asset tracking, asset records and maintenance-related management.
+### PMS360 – Property Management System
+A property management solution designed to support property-related administration and operational management.
+### BMS360 – Building Management System
+A building management solution designed to support building operations and facility management activities.
+## Automotive
+### AutoCare 360 – Garage Management System
+A digital platform designed for automotive garages and service centres to manage service bookings, job cards, inventory, billing and customer service operations.
+## Smart Parking
+### ParkEZY – Smart Parking Management System
+A smart parking solution designed to support parking access, parking slot availability, automated allocation and digital payment management.
+
+## Hospitality & Guest Services
+### GJ Concierge – Hospitality & Service Management
+A digital hospitality solution designed to streamline guest services, service requests, QR-based interactions and operational coordination.
+
+
+
+
+
